@@ -34,7 +34,7 @@ export function runProgram(files: Record<string, string>): Promise<RunReply> {
   const id = ++lastId;
   const reply = new Promise<RunReply>((answer) => {
     waiting.set(id, answer);
-    runningWorker().postMessage({ id, files } satisfies CheckRequest);
+    runningWorker().postMessage({ id, files, run: true } satisfies CheckRequest);
   });
   runs.set(key, reply);
   // A failure says nothing about the program, so the next page to ask tries again.

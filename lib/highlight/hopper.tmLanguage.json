@@ -2,271 +2,49 @@
   "scopeName": "source.hopper",
   "name": "Hopper",
   "patterns": [
-    { "include": "#doc_comment" },
-    { "include": "#line_comment" },
-    { "include": "#block_comment" },
-    { "include": "#attribute" },
-    { "include": "#string" },
-    { "include": "#char" },
-    { "include": "#number" },
-    { "include": "#constants" },
-    { "include": "#type_alias" },
-    { "include": "#type_declaration" },
-    { "include": "#function_declaration" },
-    { "include": "#where_clause" },
-    { "include": "#type_annotation" },
-    { "include": "#array_literal_type" },
-    { "include": "#keywords" },
-    { "include": "#struct_literal_type" },
-    { "include": "#builtin_types" },
-    { "include": "#function_call" },
-    { "include": "#scoped_identifier" },
-    { "include": "#operators" },
-    { "include": "#punctuation" }
-  ],
-  "repository": {
-    "doc_comment": {
-      "match": "///.*$",
-      "name": "comment.line.documentation.hopper"
-    },
-    "line_comment": {
-      "match": "//.*$",
-      "name": "comment.line.double-slash.hopper"
-    },
-    "block_comment": {
-      "begin": "/\\*",
-      "end": "\\*/",
-      "name": "comment.block.hopper"
-    },
-    "attribute": {
-      "match": "#\\s*([A-Za-z_][A-Za-z0-9_]*)",
-      "captures": {
-        "1": { "name": "entity.other.attribute-name.hopper" }
-      },
-      "name": "meta.attribute.hopper"
-    },
-    "string": {
-      "patterns": [
-        {
-          "begin": "\"",
-          "end": "\"",
-          "name": "string.quoted.double.hopper",
-          "patterns": [{ "include": "#string_escapes" }]
-        },
-        {
-          "begin": "c\"",
-          "end": "\"",
-          "name": "string.quoted.double.c.hopper",
-          "patterns": [{ "include": "#string_escapes" }]
-        }
-      ]
-    },
-    "string_escapes": {
-      "match": "\\\\[nrt\\\\\"'0]|\\\\x[0-9A-Fa-f]{2}|\\\\u\\{[0-9A-Fa-f]+\\}",
-      "name": "constant.character.escape.hopper"
-    },
-    "char": {
-      "match": "(b?)'([^'\\\\]|\\\\.)'",
-      "name": "constant.character.hopper"
-    },
-    "number": {
-      "patterns": [
-        {
-          "match": "\\b0[xX][0-9A-Fa-f](?:[0-9A-Fa-f_])*(?:[iuf](?:[0-9_]+)?)?\\b",
-          "name": "constant.numeric.hex.hopper"
-        },
-        {
-          "match": "\\b0[oO][0-7](?:[0-7_])*(?:[iuf](?:[0-9_]+)?)?\\b",
-          "name": "constant.numeric.oct.hopper"
-        },
-        {
-          "match": "\\b0[bB][01](?:[01_])*(?:[iuf](?:[0-9_]+)?)?\\b",
-          "name": "constant.numeric.bin.hopper"
-        },
-        {
-          "match": "\\b[0-9](?:[0-9_])*(?:\\.[0-9](?:[0-9_])*)?(?:[eE][+-]?[0-9](?:[0-9_])*)?(?:[iuf](?:[0-9_]+)?)?\\b",
-          "name": "constant.numeric.dec.hopper"
-        }
-      ]
-    },
-    "keywords": {
-      "patterns": [
-        {
-          "match": "\\b(import|type|fn|struct|enum|union|error|if|else|match|for|break|continue|return|catch|orelse|as|defer|panic|unsafe|const|let|mut|in|is|with|comptime|move|iface|from|where)\\b",
-          "name": "keyword.control.hopper"
-        },
-        {
-          "match": "\\b(self)\\b",
-          "name": "variable.language.self.hopper"
-        }
-      ]
-    },
-    "builtin_types": {
-      "match": "\\b(bool|char|string|str|cstr|rawptr|Self|map|u8|u16|u32|u64|u128|usize|i8|i16|i32|i64|i128|isize|f32|f64|void)\\b",
-      "name": "support.type.primitive.hopper"
-    },
-    "constants": {
-      "match": "\\b(true|false|none)\\b",
-      "name": "constant.language.hopper"
-    },
-    "type_alias": {
-      "match": "\\b(type)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*(=)\\s*((?:&\\s*(?:mut\\b\\s*)?|\\*\\s*|\\[[^\\]\\n]*\\]\\s*)*)((?:[A-Za-z_][A-Za-z0-9_]*\\s*::\\s*)*)([A-Za-z_][A-Za-z0-9_]*)",
+    { "match": "///(?!/).*$", "name": "comment.line.documentation.hopper" },
+    { "match": "//.*$", "name": "comment.line.double-slash.hopper" },
+    { "match": "\"[^\"\\n]*(?:\"|$)", "name": "string.quoted.double.hopper" },
+    {
+      "match": "\\b(fn)\\s+([\\p{L}_][\\p{L}\\p{N}_]*)",
       "captures": {
         "1": { "name": "keyword.control.hopper" },
-        "2": { "name": "entity.name.type.hopper" },
-        "3": { "name": "keyword.operator.hopper" },
-        "4": { "patterns": [{ "include": "#type_prefix" }] },
-        "5": { "patterns": [{ "include": "#type_path" }] },
-        "6": { "patterns": [{ "include": "#type_name" }] }
+        "2": { "name": "entity.name.function.hopper" }
       }
     },
-    "where_clause": {
-      "comment": "where T: Shape, T: Sized(8): an interface is a type; with arguments, a function.",
-      "begin": "\\b(where)\\b",
-      "beginCaptures": { "1": { "name": "keyword.control.hopper" } },
-      "end": "(?=[{;])",
-      "patterns": [
-        {
-          "match": "\\b([A-Za-z_][A-Za-z0-9_]*)\\s*(:)(?!:)\\s*((?:[A-Za-z_][A-Za-z0-9_]*\\s*::\\s*)*)([A-Za-z_][A-Za-z0-9_]*)(?=\\s*\\()",
-          "captures": {
-            "1": { "name": "entity.name.type.hopper" },
-            "2": { "name": "punctuation.delimiter.hopper" },
-            "3": { "patterns": [{ "include": "#type_path" }] },
-            "4": { "name": "entity.name.function.call.hopper" }
-          }
-        },
-        {
-          "match": "\\b([A-Za-z_][A-Za-z0-9_]*)\\s*(:)(?!:)\\s*((?:[A-Za-z_][A-Za-z0-9_]*\\s*::\\s*)*)([A-Za-z_][A-Za-z0-9_]*)",
-          "captures": {
-            "1": { "name": "entity.name.type.hopper" },
-            "2": { "name": "punctuation.delimiter.hopper" },
-            "3": { "patterns": [{ "include": "#type_path" }] },
-            "4": { "patterns": [{ "include": "#type_name" }] }
-          }
-        },
-        { "include": "#number" },
-        { "include": "#string" },
-        { "include": "#operators" },
-        { "include": "#punctuation" }
-      ]
-    },
-    "type_annotation": {
-      "match": "(?:(?<![\\w.+\\-*/%&|^<>=!])(?<![.+\\-*/%&|^<>=!]\\s)(?<!\\bas\\s)([A-Za-z_][A-Za-z0-9_]*)\\s*(:)(?!:)|(->))\\s*((?:&\\s*(?:mut\\b\\s*)?|\\*\\s*|\\[[^\\]\\n]*\\]\\s*)*)((?:[A-Za-z_][A-Za-z0-9_]*\\s*::\\s*)*)([A-Za-z_][A-Za-z0-9_]*)",
-      "captures": {
-        "1": { "patterns": [{ "include": "#keywords" }] },
-        "2": { "name": "punctuation.delimiter.hopper" },
-        "3": { "name": "keyword.operator.hopper" },
-        "4": { "patterns": [{ "include": "#type_prefix" }] },
-        "5": { "patterns": [{ "include": "#type_path" }] },
-        "6": { "patterns": [{ "include": "#type_name" }] }
-      }
-    },
-    "array_literal_type": {
-      "match": "(?<=\\])\\s*((?:[A-Za-z_][A-Za-z0-9_]*\\s*::\\s*)*)([A-Za-z_][A-Za-z0-9_]*)(?=\\s*\\{)",
-      "captures": {
-        "1": { "patterns": [{ "include": "#type_path" }] },
-        "2": { "patterns": [{ "include": "#type_name" }] }
-      }
-    },
-    "type_prefix": {
-      "patterns": [
-        { "include": "#keywords" },
-        { "include": "#number" },
-        { "include": "#operators" },
-        { "include": "#punctuation" }
-      ]
-    },
-    "type_path": {
-      "patterns": [{ "include": "#scoped_identifier" }, { "include": "#operators" }]
-    },
-    "type_name": {
-      "patterns": [
-        { "include": "#keywords" },
-        { "include": "#builtin_types" },
-        { "match": "[A-Za-z_][A-Za-z0-9_]*", "name": "entity.name.type.hopper" }
-      ]
-    },
-    "type_declaration": {
-      "match": "\\b(struct|enum|union|error|iface|type)\\s+([A-Za-z_][A-Za-z0-9_]*)\\b",
+    {
+      "match": "\\b(struct)\\s+([\\p{L}_][\\p{L}\\p{N}_]*)",
       "captures": {
         "1": { "name": "keyword.control.hopper" },
         "2": { "name": "entity.name.type.hopper" }
       }
     },
-    "function_declaration": {
-      "comment": "fn name<T>, fn Point::name, fn Box<T>::name<U>: the names after the type are its parameters.",
-      "match": "\\b(fn)\\s+(?:([A-Za-z_][A-Za-z0-9_]*)\\s*(<[^<>\\n]*>)?\\s*(::)\\s*)?([A-Za-z_][A-Za-z0-9_]*)\\b(?:\\s*(<[^<>\\n]*>))?",
-      "captures": {
-        "1": { "name": "keyword.control.hopper" },
-        "2": { "name": "entity.name.type.hopper" },
-        "3": {
-          "patterns": [
-            { "match": "[A-Za-z_][A-Za-z0-9_]*", "name": "entity.name.type.hopper" },
-            { "include": "#operators" },
-            { "include": "#punctuation" }
-          ]
-        },
-        "4": { "name": "keyword.operator.hopper" },
-        "5": { "name": "entity.name.function.hopper" },
-        "6": {
-          "patterns": [
-            { "match": "[A-Za-z_][A-Za-z0-9_]*", "name": "entity.name.type.hopper" },
-            { "include": "#operators" },
-            { "include": "#punctuation" }
-          ]
-        }
-      }
+    {
+      "match": "\\b(import|fn|struct|const|let|mut|if|else|for|in|break|continue|return|as)\\b",
+      "name": "keyword.control.hopper"
     },
-    "struct_literal_type": {
-      "match": "(?<![\\w.])\\b([A-Za-z_][A-Za-z0-9_]*(?:\\s*::\\s*(?<generic><(?:[^<>\\n]|\\g<generic>)*>))?(?:\\s*::\\s*[A-Za-z_][A-Za-z0-9_]*(?:\\s*::\\s*\\g<generic>)?)*)(?=\\s*::\\s*\\{)",
-      "captures": {
-        "1": {
-          "patterns": [
-            { "include": "#builtin_types" },
-            { "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b", "name": "entity.name.type.hopper" },
-            { "include": "#operators" },
-            { "include": "#punctuation" }
-          ]
-        }
-      }
+    { "match": "\\b(true|false)\\b", "name": "constant.language.hopper" },
+    { "include": "#primitive" },
+    {
+      "match": "\\b[0-9][0-9_]*(?:\\.[0-9][0-9_]*)?(?:[eE][+-]?[0-9_]+)?(?:[iu][0-9]+|bf16|f(?:16|32|64|80|128)|ppc_f128)?\\b",
+      "name": "constant.numeric.hopper"
     },
-    "function_call": {
-      "comment": "f(x) or f::<T>(x): in an expression, type arguments follow `::`; a `<` after a name compares.",
-      "match": "\\b([A-Za-z_][A-Za-z0-9_]*)\\s*(::\\s*(?<arguments><(?:[^<>\\n]|\\g<arguments>)*>))?\\s*(?=\\()",
-      "captures": {
-        "1": { "name": "entity.name.function.call.hopper" },
-        "2": {
-          "patterns": [
-            { "include": "#builtin_types" },
-            { "include": "#type_name" },
-            { "include": "#number" },
-            { "include": "#operators" },
-            { "include": "#punctuation" }
-          ]
-        }
-      }
+    {
+      "match": "([\\p{L}_][\\p{L}\\p{N}_]*)(?=\\s*::\\s*\\{)",
+      "name": "entity.name.type.hopper"
     },
-    "scoped_identifier": {
-      "match": "\\b([A-Z][A-Za-z0-9_]*)::",
-      "captures": {
-        "1": { "name": "entity.name.type.hopper" }
-      }
+    {
+      "match": "([\\p{L}_][\\p{L}\\p{N}_]*)(?=\\s*\\()",
+      "name": "entity.name.function.call.hopper"
     },
-    "operators": {
-      "match": "\\+=|-=|\\*=|/=|%=|==|!=|<<|>>|<=|>=|&&|\\|\\||\\|>|::|\\.\\.\\.?=?|=>|[=!\\?@&+\\-*/%<>^|~]",
-      "name": "keyword.operator.hopper"
-    },
-    "punctuation": {
-      "patterns": [
-        {
-          "match": "[{}()\\[\\]]",
-          "name": "punctuation.bracket.hopper"
-        },
-        {
-          "match": "[,;:.]",
-          "name": "punctuation.delimiter.hopper"
-        }
-      ]
+    { "match": "->|::|\\.\\.=?|[=&+\\-]", "name": "keyword.operator.hopper" },
+    { "match": "[{}()\\[\\]]", "name": "punctuation.bracket.hopper" },
+    { "match": "[,;:.]", "name": "punctuation.delimiter.hopper" }
+  ],
+  "repository": {
+    "primitive": {
+      "match": "\\b(?:bool|void|never|[iu][0-9]+|bf16|f(?:16|32|64|80|128)|ppc_f128)\\b",
+      "name": "support.type.primitive.hopper"
     }
   }
 }

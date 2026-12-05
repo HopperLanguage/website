@@ -27,6 +27,7 @@ export function TerminalLines({ text }: { text: string }) {
 
 /** What a program printed, what it wrote to stderr in red. */
 export function RanOutput({ ran, className }: { ran: Ran; className?: string }) {
+  if (!ran.output.length) return null;
   return (
     <pre className={cn('whitespace-pre-wrap', className)}>
       {ran.output.map(({ stream, text }, index) => (

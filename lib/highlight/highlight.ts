@@ -12,13 +12,17 @@ export interface Token {
 
 // Only a project's two languages and the site's themes. The home page's shell commands add `sh`
 // on the server, in `commandTokens`, so the playground never loads it.
-export const highlighter = createHighlighterCore({
-  themes: Object.values(SHIKI_THEMES).map((theme) =>
-    typeof theme === 'string' ? bundledThemes[theme] : theme,
-  ),
-  langs: [hopper, import('shiki/langs/toml.mjs')],
-  engine: createJavaScriptRegexEngine(),
-});
+export function createHighlighter() {
+  return createHighlighterCore({
+    themes: Object.values(SHIKI_THEMES).map((theme) =>
+      typeof theme === 'string' ? bundledThemes[theme] : theme,
+    ),
+    langs: [hopper, import('shiki/langs/toml.mjs')],
+    engine: createJavaScriptRegexEngine(),
+  });
+}
+
+export const highlighter = createHighlighter();
 
 /** Every line of `code` in the language `lang`, each as its colored tokens. */
 export function codeTokens(highlighter: HighlighterCore, code: string, lang: string): Token[][] {

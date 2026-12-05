@@ -24,7 +24,8 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "server-only": "^0.0.1",
-    "shiki": "4.5.0"
+    "shiki": "4.5.0",
+    "monaco-editor": "0.55.1"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.2",
@@ -35,7 +36,8 @@
     "@types/react-dom": "^19.3.0",
     "postcss": "^8.5.31",
     "tailwindcss": "^4.3.3",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "material-icon-theme": "5.40.0"
   },
   "type": "module",
   "engines": {

@@ -18,7 +18,8 @@ const NEEDS_JAVASCRIPT = (
 function replyText(reply: RunReply | undefined) {
   if (!reply || reply.failure !== undefined) return undefined;
   const printed = reply.run?.output.map(({ text }) => text).join('') ?? '';
-  return [plainTerminalText(reply.diagnostics), printed].filter(Boolean).join('\n');
+  const exit = reply.run ? `Program exited with ${reply.run.exit_code}` : '';
+  return [plainTerminalText(reply.diagnostics), printed, exit].filter(Boolean).join('\n');
 }
 
 /** The reply as a terminal prints it; with `revealsLines`, the compiler's lines come one by one. */
@@ -67,7 +68,12 @@ function ReplyOutput({
           ))}
         </motion.pre>
       )}
-      {reply.run && <RanOutput ran={reply.run} className="text-fd-muted-foreground" />}
+      {reply.run && (
+        <>
+          <RanOutput ran={reply.run} className="text-fd-muted-foreground" />
+          <p className="text-fd-muted-foreground">Program exited with {reply.run.exit_code}</p>
+        </>
+      )}
     </>
   );
 }

@@ -79,7 +79,7 @@ export const stages: Stage[] = [
     text: 'The browser and `hopper run` use the MIR interpreter. They return the same value.',
     rows: [
       [0, `> ${runCommand}`],
-      [6, '42'],
+      [6, 'Program exited with 42'],
     ],
   },
 ];
