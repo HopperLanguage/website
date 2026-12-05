@@ -1,0 +1,7 @@
+fn main() -> i32 {
+    let mut total = 0;
+    for n in 1..=6 {
+        total = total + n;
+    }
+    return total + total;
+}

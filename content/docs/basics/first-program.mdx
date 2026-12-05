@@ -1,0 +1,22 @@
+---
+title: Your first program
+description: Use the interpreter to run a file with a main function.
+---
+
+Put this in `src/main.hop`.
+
+<Terminal run>
+```hopper
+fn main() -> i32 {
+    return 42;
+}
+```
+</Terminal>
+
+Run it from the directory containing `src`:
+
+```sh
+hopper run demo src
+```
+
+Here `demo` is the package name, not a file. The interpreter displays the value that `main` returns.

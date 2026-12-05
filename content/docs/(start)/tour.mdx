@@ -1,0 +1,23 @@
+---
+title: A short tour
+description: Read and run a few programs in Hopper.
+---
+
+A function names its input and return types. A file belongs to a module, and its `main` function is where this example starts.
+
+<Terminal run>
+```hopper
+fn AddTwo(value: i32) -> i32 {
+    return value + 2;
+}
+
+fn main() -> i32 {
+    return AddTwo(40);
+}
+```
+</Terminal>
+
+- [Variables](/docs/basics/variables) explain `let` and `let mut`.
+- [Loops](/docs/basics/loops) use a single keyword, `for`.
+- [Arrays](/docs/data/arrays) and [structs](/docs/data/structs) work with ordinary values.
+- [References](/docs/references/references) let functions use someone else’s value without moving it.

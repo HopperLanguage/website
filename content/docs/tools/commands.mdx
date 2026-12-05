@@ -1,0 +1,17 @@
+---
+title: Commands
+description: Check, interpret, build, and inspect a project.
+---
+
+Run these from a directory whose sources are in `src`, with `demo` as the package name:
+
+```sh
+hopper check demo src
+hopper run demo src
+hopper dump thir demo src
+hopper dump mir demo src
+hopper dump llvm demo src
+hopper build demo src ./demo
+```
+
+`run` displays the result from the MIR interpreter. `build` uses Clang to write a native executable. Use `-g` on a native build to include debug symbols.

@@ -1,0 +1,7 @@
+fn main() -> i32 {
+    let mut count = 1;
+    let view = &count;
+    let change = &mut count;
+    change.* = 2;
+    return view.*;
+}

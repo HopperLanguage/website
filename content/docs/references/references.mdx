@@ -1,0 +1,17 @@
+---
+title: References
+description: Borrow a value with & or &mut and access it through .*.
+---
+
+<Terminal run>
+```hopper
+fn main() -> i32 {
+    let mut count = 40;
+    let change = &mut count;
+    change.* = change.* + 2;
+    return count;
+}
+```
+</Terminal>
+
+Shared references allow reads. A mutable borrow allows writes and cannot overlap a conflicting access while in use. The example can read `count` again after the last use of `change`. Returned references and reference fields are not implemented yet.

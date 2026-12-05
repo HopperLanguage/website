@@ -1,0 +1,14 @@
+---
+title: Editor support
+description: Use the same language server in the browser and in native editors.
+---
+
+Try diagnostics, type hover, completion, definition, and rename in the [browser playground](/playground).
+
+For a native editor, install the server from the compiler checkout:
+
+```sh
+cargo install --locked --path crates/driver/host --bin hopper-language-server
+```
+
+Install the <ExtensionLink>Hopper language extension</ExtensionLink> for Zed. It finds `hopper-language-server` on your PATH.

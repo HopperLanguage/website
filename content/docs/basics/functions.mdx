@@ -1,0 +1,18 @@
+---
+title: Functions
+description: Give a function a name, parameters, and an optional return type.
+---
+
+<Terminal run>
+```hopper
+fn main() -> i32 {
+    return Sum(20, 22);
+}
+
+fn Sum(left: i32, right: i32) -> i32 {
+    return left + right;
+}
+```
+</Terminal>
+
+A function can call another function in the same module before its declaration. Use `void` for a function that returns no data.

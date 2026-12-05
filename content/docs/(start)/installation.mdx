@@ -1,0 +1,15 @@
+---
+title: Installation
+description: Build the Hopper command from source, or use the browser without installing anything.
+---
+
+Open the [playground](/playground) to edit sample files without installing the compiler locally.
+
+With a current Rust toolchain and access to <CompilerLink>the compiler repository</CompilerLink>, open its checkout and run:
+
+```sh
+cargo install --locked --path crates/driver/host --bin hopper
+hopper run demo tests/run
+```
+
+The sample returns 42. The interpreter does not need Clang. Install Clang before using `hopper build` to make a native executable. Windows, macOS, and Linux native builds run in CI.

@@ -1,0 +1,17 @@
+---
+title: Variables
+description: Use let for a local value and let mut if it needs to change.
+---
+
+<Terminal run>
+```hopper
+fn main() -> i32 {
+    let base = 40;
+    let mut count = base;
+    count = count + 2;
+    return count;
+}
+```
+</Terminal>
+
+Whole numbers and booleans copy. Assigning a struct or an array to another variable moves it; use a reference when a function should borrow it instead.
