@@ -29,6 +29,7 @@ and the domain's existing DNS provider, not in source code.
 
 ## Playground version
 
-The checked-in browser artifacts were generated from Hopper compiler
-`61e025973aa5e5a9ce46dc2a04c0a5b55ab44ff3`. Vercel only builds the website;
-deployments need no access to the compiler checkout.
+The [build information](public/compiler/build-info.txt) records the compiler
+revision and Wasm checksum. Update it and the matching source archive whenever
+you publish new browser artifacts. Vercel builds only the website and does not
+need access to the compiler checkout.

@@ -126,7 +126,11 @@ export function createSession(makeCompiler) {
         return { id, hover, definition: definition ? place(definition) : null };
       }
       if (!run) return { id, entries: diagnostics };
-      const reply = request('hopper/run', { module: `${packageName}:main` });
+      const reply = request('hopper/run', {
+        module: `${packageName}:main`,
+        color: true,
+        sourceRoot: origin,
+      });
       if (reply.error)
         return {
           id,

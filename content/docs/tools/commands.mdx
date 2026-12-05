@@ -3,15 +3,32 @@ title: Commands
 description: Check, interpret, build, and inspect a project.
 ---
 
-Run these from a directory whose sources are in `src`, with `demo` as the package name:
+From a project folder, Hopper finds `hopper.toml` and runs or builds `src/main.hop`:
+
+```sh
+hopper run
+hopper build
+hopper build -o ./demo
+```
+
+To choose a different file, pass it explicitly. A file inside the project's `src/`
+can use the same imports and local dependencies. A standalone `.hop` file needs no manifest.
+
+```sh
+hopper run example.hop
+hopper build example.hop -o ./example
+```
+
+`run` displays the result from the MIR interpreter. `build` uses Clang to write a
+native executable. By default the output is named after the package or explicit file.
+Use `-g` to include native debug symbols. For a manifest that declares `build = "lib"`,
+`hopper build` writes a library.
+
+To check or inspect sources directly, supply the package name and source directory:
 
 ```sh
 hopper check demo src
-hopper run demo src
 hopper dump thir demo src
 hopper dump mir demo src
 hopper dump llvm demo src
-hopper build demo src ./demo
 ```
-
-`run` displays the result from the MIR interpreter. `build` uses Clang to write a native executable. Use `-g` on a native build to include debug symbols.

@@ -1,6 +1,6 @@
 Hopper playground compiler
-Source revision: c69cea5c6b0f4c449868b17b62c1292374f67403
-Wasm SHA-256: 1f49db4d71df8afd1d8780af1594ef003ee04a8a6ee2a5e726d45f5229174b6e
+Source revision: 47555334a5fcb1121869365e12f7782ab3df255d
+Wasm SHA-256: cbe70e2065034e9ba1fef35f8dae2e40ede23f0328f1388c4a273517a9d5b5a4
 Built with Rust 1.100.1 and wasm-bindgen 0.2.114.
 License: GPL-3.0-only. See LICENSE and NOTICE in hopper-source.tar.gz.
 
